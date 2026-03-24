@@ -17,6 +17,7 @@
 #include <windows.h>
 #endif
 
+
 #define _BASETSD_H
 
 #include "vsi_nn_pub.h"
@@ -25,7 +26,7 @@
 #include "vnn_pre_process.h"
 #include "vnn_post_process.h"
 #include "vnn_yolov5suint8.h"
-
+#include "raylib_draw.h"
 /*-------------------------------------------
         Macros and Variables
 -------------------------------------------*/
@@ -226,6 +227,7 @@ int main
     }
 
     data_name = (const char *)argv[1];
+    draw_bbox_init((const char *)argv[2]);
 
     /* Create the neural network */
     graph = vnn_CreateNeuralNetwork( data_name );
@@ -248,7 +250,7 @@ int main
     if(VNN_APP_DEBUG)
     {
         /* Dump all node outputs */
-        vsi_nn_DumpGraphNodeOutputs(graph, "./network_dump", NULL, 0, TRUE, 0);
+        vsi_nn_DumpGraphNodeOutputs(graph, "./network_dump", NULL, 0, TRUE, VSI_NN_DIM_FMT_NCHW);
     }
 
     /* Post process output data */

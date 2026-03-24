@@ -16,6 +16,7 @@
 
 #include "vnn_global.h"
 #include "vnn_post_process.h"
+#include "raylib_draw.h"
 
 #define _BASETSD_H
 
@@ -243,11 +244,18 @@ static void post_proc_process(vsi_nn_graph_t *graph)
     for (size_t i = 0; i < MAX_PICKED_NUM && i < proposals->num; i++) {
         if(picked[i] >= 0){
             Object obj = proposals->obj[picked[i]];
+
+            if ((obj.prob * 100) >= 70) {
+                printf("obj.prob * 100 = %f\n", obj.prob * 100);
+                draw_bbox(obj.rect.x, obj.rect.y, obj.rect.width, obj.rect.height);
+            }
+
             printf("obj: L:%2d P:%.02f, [(%d, %d) - (%d, %d)]\n",
                 obj.label, obj.prob,
                 (int)obj.rect.x, (int)obj.rect.y, (int)obj.rect.width, (int)obj.rect.height);
         }
     }
+    draw_bbox_deinit();
 }
 
 static void post_proc_deinit()
